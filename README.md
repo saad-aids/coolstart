@@ -25,8 +25,9 @@ CoolStart turns an Android phone + ₹400 ELM327 adapter (or the built-in **Cold
 
 ## Screenshots
 
-<!-- Drop your 4 phone screenshots into docs/assets/ as scan.png, mechanic.png, status_cards.png, and sos.png -->
+> Phone screenshots (`scan.png`, `mechanic.png`, `status_cards.png`, `sos.png`) can be added to `docs/assets/` and uncommented below.
 
+<!--
 | Cold Simulator & Live OBD2 Scan | AI Mechanic (`78/100` & Breakdown) |
 | :---: | :---: |
 | ![Scan Screen](docs/assets/scan.png) | ![AI Mechanic Screen](docs/assets/mechanic.png) |
@@ -36,6 +37,7 @@ CoolStart turns an Android phone + ₹400 ELM327 adapter (or the built-in **Cold
 | :---: | :---: |
 | ![Status Cards](docs/assets/status_cards.png) | ![SOS Screen](docs/assets/sos.png) |
 | *Live AI Mechanic Voice, 3 status cards & timeline* | *1-Tap SOS, Haversine <= 10 km garages & Family alerts* |
+-->
 
 ---
 
@@ -69,7 +71,12 @@ Amazon API Gateway (ap-south-1)
 
 ### AWS Console Proof (`ap-south-1` Mumbai)
 
-<!-- Drop your AWS Console screenshots into docs/assets/ as aws_lambda.png, aws_apigateway.png, and aws_sns.png -->
+- **Deployed Stack:** `coldstart` in `ap-south-1`
+- **Live API Base URL:** `https://u4yhmuoevg.execute-api.ap-south-1.amazonaws.com/prod/`
+- **Deployed Lambdas:** `analyzeColdStart`, `triggerWatchSOS`, `getSosStatus`, `confirmWatchSOS`
+
+<!--
+Uncomment once aws_lambda.png, aws_apigateway.png, and aws_sns.png are added to docs/assets/:
 
 | AWS Lambda (`analyzeColdStart`, `triggerWatchSOS`, `confirmWatchSOS`) | Amazon API Gateway (`ap-south-1` / `prod`) |
 | :---: | :---: |
@@ -80,6 +87,7 @@ Amazon API Gateway (ap-south-1)
 | :---: | :---: |
 | ![AWS SNS Console](docs/assets/aws_sns.png) | ![CoolStart AWS Architecture](docs/assets/architecture.jpg) |
 | *Confirmed email alert & `/ack` dispatch topic* | *End-to-end AWS serverless & Bedrock flow* |
+-->
 
 ---
 
