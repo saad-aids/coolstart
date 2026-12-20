@@ -67,6 +67,20 @@ Amazon API Gateway (ap-south-1)
 | **Amazon DynamoDB** | Stores telemetry logs, `SOS#` state, and SHA-256 hashed `ACK#` tokens with 2-hour expiry |
 | **Amazon SNS** | Sends instant SOS alert emails with Google Maps GPS pin, readings, and `/ack` confirmation link |
 
+### AWS Console Proof (`ap-south-1` Mumbai)
+
+<!-- Drop your AWS Console screenshots into docs/assets/ as aws_lambda.png, aws_apigateway.png, and aws_sns.png -->
+
+| AWS Lambda (`analyzeColdStart`, `triggerWatchSOS`, `confirmWatchSOS`) | Amazon API Gateway (`ap-south-1` / `prod`) |
+| :---: | :---: |
+| ![AWS Lambda Console](docs/assets/aws_lambda.png) | ![AWS API Gateway Console](docs/assets/aws_apigateway.png) |
+| *Deployed serverless Python handlers in `ap-south-1`* | *REST API routes `/analyze`, `/sos`, `/sos/status`, `/ack`* |
+
+| Amazon SNS (`SosTopic` Confirmed Subscription) | Architecture Diagram (`ap-south-1`) |
+| :---: | :---: |
+| ![AWS SNS Console](docs/assets/aws_sns.png) | ![CoolStart AWS Architecture](docs/assets/architecture.jpg) |
+| *Confirmed email alert & `/ack` dispatch topic* | *End-to-end AWS serverless & Bedrock flow* |
+
 ---
 
 ## Try the Live API
