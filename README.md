@@ -75,9 +75,6 @@ Amazon API Gateway (ap-south-1)
 - **Live API Base URL:** `https://u4yhmuoevg.execute-api.ap-south-1.amazonaws.com/prod/`
 - **Deployed Lambdas:** `analyzeColdStart`, `triggerWatchSOS`, `getSosStatus`, `confirmWatchSOS`
 
-<!--
-Uncomment once aws_lambda.png, aws_apigateway.png, and aws_sns.png are added to docs/assets/:
-
 | AWS Lambda (`analyzeColdStart`, `triggerWatchSOS`, `confirmWatchSOS`) | Amazon API Gateway (`ap-south-1` / `prod`) |
 | :---: | :---: |
 | ![AWS Lambda Console](docs/assets/aws_lambda.png) | ![AWS API Gateway Console](docs/assets/aws_apigateway.png) |
@@ -87,7 +84,6 @@ Uncomment once aws_lambda.png, aws_apigateway.png, and aws_sns.png are added to 
 | :---: | :---: |
 | ![AWS SNS Console](docs/assets/aws_sns.png) | ![CoolStart AWS Architecture](docs/assets/architecture.jpg) |
 | *Confirmed email alert & `/ack` dispatch topic* | *End-to-end AWS serverless & Bedrock flow* |
--->
 
 ---
 
