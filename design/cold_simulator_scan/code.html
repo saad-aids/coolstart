@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColdStart — Cold Simulator / Scan</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oled-black': '#000000',
+        'ice-blue': '#0A84FF',
+        'on-ice-blue': '#001429',
+        'warm-amber': '#FF9F0A',
+        'on-warm-amber': '#1F1200',
+        'sos-red': '#FF453A',
+        'on-sos-red': '#290000',
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#000000',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#121214',
+        'surface-container': '#1C1C1E',
+        'surface-container-high': '#2C2C2E',
+        'surface-container-highest': '#3A3A3C',
+        'on-surface-variant': '#8E8E93',
+        'primary': '#0A84FF',
+        'on-primary': '#001429',
+        'primary-container': '#0A84FF',
+        'on-primary-container': '#001429',
+        'secondary': '#FF9F0A',
+        'on-secondary': '#1F1200',
+        'secondary-container': '#FF9F0A',
+        'on-secondary-container': '#1F1200',
+        'success': '#30D158',
+        'on-success': '#002109',
+        'error': '#FF453A',
+        'on-error': '#290000',
+        'error-container': '#FF453A',
+        'on-error-container': '#290000',
+        'outline': '#8E8E93',
+        'outline-variant': '#2C2C2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..400,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+    input[type="range"] { accent-color: #0A84FF; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Search / Status Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm bg-surface/80 backdrop-blur-xl z-20">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-3.5 py-2 rounded-full bg-surface-container/90 border border-outline-variant flex-1 min-w-0">
+          <span class="material-symbols-outlined text-title-md text-ice-blue shrink-0" aria-hidden="true">location_on</span>
+          <span class="font-title text-body-md text-on-surface truncate" data-design-text-token="body-md">New Delhi · 4°C</span>
+        </div>
+
+        <button id="lang-toggle" type="button" onclick="toggleLang()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container/90 border border-outline-variant font-label text-label-sm text-on-surface shrink-0 transition-colors duration-state-change" aria-label="Switch language between English and Hindi">
+          <span id="lang-en" class="text-ice-blue" data-design-text-token="label-sm">EN</span>
+          <span class="text-outline" data-design-text-token="label-sm">|</span>
+          <span id="lang-hi" class="text-on-surface-variant" data-design-text-token="label-sm">हिं</span>
+        </button>
+      </div>
+
+      <div class="p-1 rounded-full bg-surface-container border border-outline-variant grid grid-cols-2 gap-1" role="tablist" aria-label="Telemetry mode">
+        <button id="mode-live" type="button" role="tab" aria-selected="false" onclick="setSimMode(&#39;live&#39;)" class="rounded-full py-1.5 px-3 bg-transparent text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sensors</span>
+          <span data-design-text-token="label-sm">Live OBD2</span>
+        </button>
+        <button id="mode-sim" type="button" role="tab" aria-selected="true" onclick="setSimMode(&#39;sim&#39;)" class="rounded-full py-1.5 px-3 bg-warm-amber text-on-warm-amber font-label text-label-sm transition-colors duration-state-change flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">severe_cold</span>
+          <span data-design-text-token="label-sm">Cold Simulator</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-gutter-sm flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Simulator Mode Banner -->
+      <section aria-label="Scan Mode">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-4 flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h1 id="scan-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cold-Start Scan</h1>
+            <p id="scan-subtitle" class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">Adjust winter telemetry inputs to test risk scoring.</p>
+          </div>
+          <span id="sim-badge" class="px-3 py-1 rounded-full bg-warm-amber text-on-warm-amber font-mono text-mono-sm uppercase tracking-wider shrink-0" data-design-text-token="mono-sm">SIMULATED</span>
+        </article>
+      </section>
+
+      <!-- Telemetry Inputs Card -->
+      <section aria-label="OBD2 Telemetry Inputs">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-5 flex flex-col gap-gutter-lg">
+          <!-- Battery Voltage Slider -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <label for="voltage-slider" id="lbl-voltage" class="font-title text-title-md text-on-surface flex items-center gap-2" data-design-text-token="title-md">
+                <span class="material-symbols-outlined text-title-md text-warm-amber" aria-hidden="true">battery_alert</span>
+                <span>Battery Voltage</span>
+              </label>
+              <span id="voltage-val" class="font-mono text-mono-md text-warm-amber tabular-nums" data-design-text-token="mono-md">11.3 V</span>
+            </div>
+            <input id="voltage-slider" type="range" min="10.0" max="13.2" step="0.1" value="11.3" oninput="updateTelemetry()" class="w-full h-2 rounded-full bg-surface-container-high cursor-pointer">
+            <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">10.0 V (Dead)</span>
+              <span data-design-text-token="mono-sm">12.6 V (Healthy)</span>
+            </div>
+          </div>
+
+          <div class="h-px bg-outline-variant"></div>
+
+          <!-- Coolant Temp Slider -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <label for="coolant-slider" id="lbl-coolant" class="font-title text-title-md text-on-surface flex items-center gap-2" data-design-text-token="title-md">
+                <span class="material-symbols-outlined text-title-md text-ice-blue" aria-hidden="true">thermostat</span>
+                <span>Coolant Temp</span>
+              </label>
+              <span id="coolant-val" class="font-mono text-mono-md text-ice-blue tabular-nums" data-design-text-token="mono-md">4°C</span>
+            </div>
+            <input id="coolant-slider" type="range" min="-10" max="90" step="1" value="4" oninput="updateTelemetry()" class="w-full h-2 rounded-full bg-surface-container-high cursor-pointer">
+            <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">-10°C (Freezing)</span>
+              <span data-design-text-token="mono-sm">90°C (Warm)</span>
+            </div>
+          </div>
+
+          <div class="h-px bg-outline-variant"></div>
+
+          <!-- Fault Code Selector -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <label for="fault-input" id="lbl-fault" class="font-title text-title-md text-on-surface flex items-center gap-2" data-design-text-token="title-md">
+                <span class="material-symbols-outlined text-title-md text-sos-red" aria-hidden="true">warning</span>
+                <span>Fault Code</span>
+              </label>
+              <span id="fault-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Low System Voltage</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <input id="fault-input" type="text" value="P0562" oninput="updateFaultDesc()" aria-label="OBD2 Fault Code" class="w-28 px-3 py-2 rounded-sm bg-surface-container-high border border-outline-variant font-mono text-mono-md text-on-surface uppercase focus:border-ice-blue focus:ring-0">
+              <div class="flex items-center gap-1.5 flex-wrap flex-1 justify-end">
+                <button type="button" onclick="pickFault(&#39;P0562&#39;, &#39;Low System Voltage&#39;)" class="px-2.5 py-1.5 rounded-full bg-surface-container-high border border-ice-blue text-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">P0562</button>
+                <button type="button" onclick="pickFault(&#39;P0300&#39;, &#39;Random Misfire&#39;)" class="px-2.5 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-sm hover:border-ice-blue" data-design-text-token="mono-sm">P0300</button>
+                <button type="button" onclick="pickFault(&#39;NONE&#39;, &#39;No Active DTC&#39;)" class="px-2.5 py-1.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-mono text-mono-sm hover:border-ice-blue" data-design-text-token="mono-sm">NONE</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA -->
+          <footer class="pt-1">
+            <a href="../obd2-ai-mechanic/OBD2AIMechanic.html" id="analyze-cta" class="w-full rounded-full bg-ice-blue text-on-ice-blue py-3.5 px-4 font-label text-label-lg flex items-center justify-center gap-2 transition-transform duration-state-change active:scale-95">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+              <span id="analyze-cta-label" data-design-text-token="label-lg">Analyze Risk</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Floating Translucent Frosted-Glass 5-Item Dock -->
+    <nav aria-label="Primary navigation" class="fixed bottom-3 left-4 right-4 z-30 max-w-md mx-auto">
+      <div class="rounded-xl bg-surface-container/85 backdrop-blur-xl border border-outline-variant grid grid-cols-5 items-center px-2 py-1.5 shadow-lg">
+        <a href="../map-mechanic-finder/MapMechanicFinder.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+        </a>
+
+        <a href="../obd2-ai-mechanic/OBD2AIMechanic.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-ice-blue">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">troubleshoot</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">OBD2</span>
+        </a>
+
+        <div class="flex flex-col items-center justify-center -mt-4">
+          <a href="../ai-auto-dispatch/AIAutoDispatch.html" aria-label="SOS AI Auto-Dispatch" class="w-12 h-12 rounded-full bg-sos-red text-on-sos-red border-2 border-on-surface flex items-center justify-center shadow-lg">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">SOS</span>
+          </a>
+        </div>
+
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Logs</span>
+        </a>
+
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Vehicle</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function updateTelemetry() {
+      const v = parseFloat(document.getElementById('voltage-slider').value).toFixed(1);
+      const c = document.getElementById('coolant-slider').value;
+      document.getElementById('voltage-val').textContent = v + ' V';
+      document.getElementById('coolant-val').textContent = c + '°C';
+    }
+
+    function pickFault(code, desc) {
+      document.getElementById('fault-input').value = code;
+      document.getElementById('fault-desc').textContent = desc;
+    }
+
+    function updateFaultDesc() {
+      const code = document.getElementById('fault-input').value.trim().toUpperCase();
+      const map = {
+        'P0562': 'Low System Voltage',
+        'P0300': 'Random Misfire',
+        'NONE': 'No Active DTC'
+      };
+      document.getElementById('fault-desc').textContent = map[code] || 'Custom OBD2 Code';
+    }
+
+    function setSimMode(mode) {
+      const liveBtn = document.getElementById('mode-live');
+      const simBtn = document.getElementById('mode-sim');
+      const badge = document.getElementById('sim-badge');
+      if (mode === 'sim') {
+        simBtn.className = 'rounded-full py-1.5 px-3 bg-warm-amber text-on-warm-amber font-label text-label-sm transition-colors duration-state-change flex items-center justify-center gap-1.5';
+        liveBtn.className = 'rounded-full py-1.5 px-3 bg-transparent text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface flex items-center justify-center gap-1.5';
+        badge.className = 'px-3 py-1 rounded-full bg-warm-amber text-on-warm-amber font-mono text-mono-sm uppercase tracking-wider shrink-0';
+        badge.textContent = 'SIMULATED';
+      } else {
+        liveBtn.className = 'rounded-full py-1.5 px-3 bg-ice-blue text-on-ice-blue font-label text-label-sm transition-colors duration-state-change flex items-center justify-center gap-1.5';
+        simBtn.className = 'rounded-full py-1.5 px-3 bg-transparent text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface flex items-center justify-center gap-1.5';
+        badge.className = 'px-3 py-1 rounded-full bg-success text-on-success font-mono text-mono-sm uppercase tracking-wider shrink-0';
+        badge.textContent = 'LIVE OBD2';
+      }
+    }
+
+    let currentLang = 'en';
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.getElementById('lang-en').className = currentLang === 'en' ? 'text-ice-blue' : 'text-on-surface-variant';
+      document.getElementById('lang-hi').className = currentLang === 'hi' ? 'text-ice-blue' : 'text-on-surface-variant';
+      document.getElementById('scan-title').textContent = currentLang === 'en' ? 'Cold-Start Scan' : 'कोल्ड-स्टार्ट स्कैन';
+      document.getElementById('scan-subtitle').textContent = currentLang === 'en'
+        ? 'Adjust winter telemetry inputs to test risk scoring.'
+        : 'जोखिम स्कोरिंग जांचने के लिए सर्दी के टेलीमेट्री मान बदलें।';
+      document.getElementById('analyze-cta-label').textContent = currentLang === 'en' ? 'Analyze Risk' : 'जोखिम का विश्लेषण करें';
+    }
+  </script>
+
+
+</body></html>

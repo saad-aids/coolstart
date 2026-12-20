@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColdStart — Map &amp; Mechanic Finder</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oled-black': '#000000',
+        'ice-blue': '#0A84FF',
+        'on-ice-blue': '#001429',
+        'warm-amber': '#FF9F0A',
+        'on-warm-amber': '#1F1200',
+        'sos-red': '#FF453A',
+        'on-sos-red': '#290000',
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#000000',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#121214',
+        'surface-container': '#1C1C1E',
+        'surface-container-high': '#2C2C2E',
+        'surface-container-highest': '#3A3A3C',
+        'on-surface-variant': '#8E8E93',
+        'primary': '#0A84FF',
+        'on-primary': '#001429',
+        'primary-container': '#0A84FF',
+        'on-primary-container': '#001429',
+        'secondary': '#FF9F0A',
+        'on-secondary': '#1F1200',
+        'secondary-container': '#FF9F0A',
+        'on-secondary-container': '#1F1200',
+        'success': '#30D158',
+        'on-success': '#002109',
+        'error': '#FF453A',
+        'on-error': '#290000',
+        'error-container': '#FF453A',
+        'on-error-container': '#290000',
+        'outline': '#8E8E93',
+        'outline-variant': '#2C2C2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..400,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+    .neu-raised-sm { box-shadow: -3px -3px 8px #FFFFFF, 3px 3px 8px #C4CCD8; }
+    .neu-inset { box-shadow: inset 4px 4px 8px #C4CCD8, inset -4px -4px 8px #FFFFFF; }
+    .neu-sos { box-shadow: -4px -4px 10px #FFFFFF, 4px 6px 14px rgba(255, 59, 48, 0.45); }
+    .glass-panel { background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid #FFFFFF; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Status Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm z-20">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-3.5 py-2 rounded-full bg-surface neu-raised-sm flex-1 min-w-0">
+          <span class="material-symbols-outlined text-title-md text-ice-blue-text shrink-0" aria-hidden="true">location_on</span>
+          <span class="font-title text-body-md text-on-surface truncate" data-design-text-token="body-md">New Delhi · 4°C</span>
+        </div>
+
+        <button id="lang-toggle" type="button" onclick="toggleLang()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface neu-raised-sm font-label text-label-sm text-on-surface shrink-0" aria-label="Switch language between English and Hindi">
+          <span id="lang-en" class="text-ice-blue-text" data-design-text-token="label-sm">EN</span>
+          <span class="text-on-surface-variant" data-design-text-token="label-sm">|</span>
+          <span id="lang-hi" class="text-on-surface-variant" data-design-text-token="label-sm">हिं</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimalist Light/Slate City Map with Frosted-Glass Overlays -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-md">
+
+      <!-- Frosted-Glass Floating Filter Pills -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto py-1">
+        <button type="button" onclick="toggleFilter(this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-panel font-label text-label-sm text-ice-blue-text shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-sm">Jump-Start</span>
+        </button>
+        <button type="button" onclick="toggleFilter(this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-panel font-label text-label-sm text-on-surface shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-body-sm text-ice-blue-text" aria-hidden="true">garage</span>
+          <span data-design-text-token="label-sm">24x7 Garage</span>
+        </button>
+        <button type="button" onclick="toggleFilter(this)" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-panel font-label text-label-sm text-warm-amber-text shrink-0 shadow-sm">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">foggy</span>
+          <span data-design-text-token="label-sm">Fog Alert</span>
+        </button>
+      </div>
+
+      <!-- Light/Slate City Map -->
+      <div class="relative w-full h-96 rounded-lg overflow-hidden neu-raised-sm bg-surface-container-low">
+        <svg viewBox="0 0 360 380" class="w-full h-full" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Light slate city map showing user vehicle and amber mechanic pins">
+          <rect width="360" height="380" fill="#E4E9F0"></rect>
+
+          <!-- Minimalist Slate City Blocks -->
+          <rect x="18" y="20" width="78" height="60" rx="8" fill="#D5DCE6"></rect>
+          <rect x="112" y="20" width="96" height="60" rx="8" fill="#D5DCE6"></rect>
+          <rect x="224" y="20" width="118" height="60" rx="8" fill="#D5DCE6"></rect>
+          <rect x="18" y="98" width="78" height="84" rx="8" fill="#D5DCE6"></rect>
+          <rect x="112" y="98" width="96" height="84" rx="8" fill="#DCE2EB"></rect>
+          <rect x="224" y="98" width="118" height="84" rx="8" fill="#D5DCE6"></rect>
+          <rect x="18" y="200" width="78" height="86" rx="8" fill="#D5DCE6"></rect>
+          <rect x="112" y="200" width="96" height="86" rx="8" fill="#D5DCE6"></rect>
+          <rect x="224" y="200" width="118" height="86" rx="8" fill="#DCE2EB"></rect>
+          <rect x="18" y="304" width="132" height="56" rx="8" fill="#D5DCE6"></rect>
+          <rect x="166" y="304" width="176" height="56" rx="8" fill="#D5DCE6"></rect>
+
+          <!-- Crisp White Streets -->
+          <path d="M 0 89 L 360 89 M 0 191 L 360 191 M 0 295 L 360 295" stroke="#FFFFFF" stroke-width="7"></path>
+          <path d="M 104 0 L 104 380 M 216 0 L 216 380" stroke="#FFFFFF" stroke-width="7"></path>
+          <path d="M 0 191 Q 180 168 360 138" fill="none" stroke="#EDF1F6" stroke-width="3"></path>
+
+          <!-- Ice Blue Radius Ring & Route -->
+          <circle cx="180" cy="191" r="106" fill="#0A84FF" fill-opacity="0.08" stroke="#0A84FF" stroke-opacity="0.55" stroke-width="1.5"></circle>
+          <path d="M 180 191 L 104 191 L 104 98" fill="none" stroke="#0A84FF" stroke-width="3.5" stroke-linecap="round"></path>
+
+          <!-- User Car Location Pin -->
+          <circle cx="180" cy="191" r="14" fill="#0A84FF" fill-opacity="0.2"></circle>
+          <circle cx="180" cy="191" r="7" fill="#0A84FF" stroke="#FFFFFF" stroke-width="2.5"></circle>
+        </svg>
+
+        <!-- Crisp Amber Distance Pin 1 -->
+        <button type="button" onclick="selectShop(&#39;Apex Jump-Start · 0.8 km&#39;)" class="absolute top-16 left-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-panel shadow-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-warm-amber"></span>
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Apex Jump-Start · 0.8 km</span>
+        </button>
+
+        <!-- Crisp Amber Distance Pin 2 -->
+        <button type="button" onclick="selectShop(&#39;Sharma 24x7 Auto · 1.5 km&#39;)" class="absolute bottom-20 right-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-panel shadow-md">
+          <span class="w-2.5 h-2.5 rounded-full bg-warm-amber"></span>
+          <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Sharma 24x7 Auto · 1.5 km</span>
+        </button>
+      </div>
+
+      <!-- Frosted-Glass Bottom Warning Card -->
+      <section>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg glass-panel p-4 flex items-center justify-between gap-gutter-md shadow-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-9 h-9 rounded-full bg-warm-amber/15 flex items-center justify-center text-warm-amber-text shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+            </span>
+            <div class="flex flex-col min-w-0">
+              <h1 id="map-risk-title" class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Cold-Start Risk: HIGH · 4°C</h1>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Battery 11.3V · 2 mechanics within 1.5 km</span>
+            </div>
+          </div>
+          <a href="../obd2-ai-mechanic/OBD2AIMechanic.html" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary-container text-on-primary-container shrink-0" aria-label="Open OBD2 &amp; AI Mechanic">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Floating Frosted-Glass Capsule Bottom Dock -->
+    <nav aria-label="Primary navigation" class="fixed bottom-3 left-4 right-4 z-30 max-w-md mx-auto">
+      <div class="rounded-full glass-panel grid grid-cols-5 items-center px-3 py-2 shadow-lg">
+        <a href="../map-mechanic-finder/MapMechanicFinder.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5">
+          <span class="w-9 h-9 rounded-full bg-surface neu-inset flex items-center justify-center text-ice-blue-text">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+          </span>
+          <span class="font-label text-label-sm text-ice-blue-text" data-design-text-token="label-sm">Map</span>
+        </a>
+
+        <a href="../obd2-ai-mechanic/OBD2AIMechanic.html" class="flex flex-col items-center justify-center gap-0.5">
+          <span class="w-9 h-9 rounded-full bg-surface neu-inset flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">troubleshoot</span>
+          </span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">OBD2</span>
+        </a>
+
+        <div class="flex flex-col items-center justify-center -mt-4">
+          <a href="../ai-auto-dispatch/AIAutoDispatch.html" aria-label="SOS AI Auto-Dispatch" class="w-12 h-12 rounded-full bg-sos-red text-on-sos-red neu-sos flex items-center justify-center transition-transform duration-state-change active:scale-95">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">SOS</span>
+          </a>
+        </div>
+
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" class="flex flex-col items-center justify-center gap-0.5">
+          <span class="w-9 h-9 rounded-full bg-surface neu-inset flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          </span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Logs</span>
+        </a>
+
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" class="flex flex-col items-center justify-center gap-0.5">
+          <span class="w-9 h-9 rounded-full bg-surface neu-inset flex items-center justify-center text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span>
+          </span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vehicle</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.getElementById('lang-en').className = currentLang === 'en' ? 'text-ice-blue-text' : 'text-on-surface-variant';
+      document.getElementById('lang-hi').className = currentLang === 'hi' ? 'text-ice-blue-text' : 'text-on-surface-variant';
+    }
+
+    function selectShop(label) {
+      document.getElementById('map-risk-title').textContent = label;
+    }
+
+    function toggleFilter(btn) {
+      const isBlue = btn.classList.contains('text-ice-blue-text');
+      if (isBlue) {
+        btn.classList.remove('text-ice-blue-text');
+        btn.classList.add('text-on-surface');
+      } else {
+        btn.classList.remove('text-on-surface');
+        btn.classList.add('text-ice-blue-text');
+      }
+    }
+  </script>
+
+
+</body></html>

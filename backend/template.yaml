@@ -1,0 +1,141 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: ColdStart (ZeroCrank) backend
+
+Parameters:
+  AlertEmail:
+    Type: String
+    Description: Email that receives SOS alerts (confirm the SNS subscription mail)
+  ModelId:
+    Type: String
+    Default: global.amazon.nova-2-lite-v1:0
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    MemorySize: 256
+    Timeout: 20
+    CodeUri: src/
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref LogsTable
+        MODEL_ID: !Ref ModelId
+
+Resources:
+  Api:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: prod
+      MethodSettings:
+        - ResourcePath: "/*"
+          HttpMethod: "*"
+          ThrottlingRateLimit: 2
+          ThrottlingBurstLimit: 5
+      Auth:
+        ApiKeyRequired: true
+        UsagePlan:
+          CreateUsagePlan: PER_API
+          Throttle: { RateLimit: 2, BurstLimit: 5 }
+          Quota: { Limit: 500, Period: DAY }
+
+  LogsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: ColdStartLogs
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: vehicleId, AttributeType: S }
+        - { AttributeName: timestamp, AttributeType: S }
+      KeySchema:
+        - { AttributeName: vehicleId, KeyType: HASH }
+        - { AttributeName: timestamp, KeyType: RANGE }
+
+  SosTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - { Protocol: email, Endpoint: !Ref AlertEmail }
+
+  AnalyzeFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: analyzeColdStart
+      Handler: app.analyze
+      Policies:
+        - DynamoDBWritePolicy: { TableName: !Ref LogsTable }
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}
+                - !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/amazon.nova-2-lite-v1:0
+                - arn:aws:bedrock:::foundation-model/amazon.nova-2-lite-v1:0
+      Events:
+        Post:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /analyze, Method: post }
+
+  SosFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: triggerWatchSOS
+      Handler: app.sos
+      Environment:
+        Variables:
+          TOPIC_ARN: !Ref SosTopic
+      Policies:
+        - DynamoDBWritePolicy: { TableName: !Ref LogsTable }
+        - SNSPublishMessagePolicy: { TopicName: !GetAtt SosTopic.TopicName }
+        - Statement:
+            - Effect: Allow
+              Action: bedrock:InvokeModel
+              Resource:
+                - !Sub arn:aws:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${ModelId}
+                - !Sub arn:aws:bedrock:${AWS::Region}::foundation-model/amazon.nova-2-lite-v1:0
+                - arn:aws:bedrock:::foundation-model/amazon.nova-2-lite-v1:0
+      Events:
+        Post:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /sos, Method: post }
+
+  SosStatusFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: getSosStatus
+      Handler: app.sos_status
+      Policies:
+        - DynamoDBReadPolicy: { TableName: !Ref LogsTable }
+      Events:
+        Get:
+          Type: Api
+          Properties: { RestApiId: !Ref Api, Path: /sos/status, Method: get }
+
+  AckFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: confirmWatchSOS
+      Handler: app.ack
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref LogsTable }
+      Events:
+        Get:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /ack
+            Method: get
+            Auth: { ApiKeyRequired: false }
+        Post:
+          Type: Api
+          Properties:
+            RestApiId: !Ref Api
+            Path: /ack
+            Method: post
+            Auth: { ApiKeyRequired: false }
+
+Outputs:
+  BaseUrl:
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/prod/
+  ApiKeyId:
+    Value: !Ref ApiApiKey

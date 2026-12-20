@@ -1,0 +1,38 @@
+{
+  "Maruti Suzuki": [
+    {"code":"P1500","title_en":"Maruti Suzuki: Starter / Immobilizer Signal Fault","title_hi":"मारुति सुज़ुकी: स्टार्टर / इम्मोबिलाइज़र सिग्नल त्रुटि","severity":"HIGH","action_en":"Check smart key battery and starter relay before cranking.","action_hi":"स्टार्ट करने से पहले स्मार्ट की बैटरी और स्टार्टर रिले जाँचें।"},
+    {"code":"P1614","title_en":"Maruti Suzuki: Immobilizer Key Transponder Error","title_hi":"मारुति सुज़ुकी: चाबी ट्रांसपोंडर त्रुटि","severity":"HIGH","action_en":"Try spare key and check battery voltage (low voltage triggers immo faults).","action_hi":"दूसरी चाबी आज़माएँ और बैटरी वोल्टेज जाँचें।"}
+  ],
+  "Hyundai": [
+    {"code":"P1159","title_en":"Hyundai: Variable Intake System (VIS) Motor Fault","title_hi":"हुंडई: वेरिएबल इंटेक सिस्टम मोटर त्रुटि","severity":"MEDIUM","action_en":"Inspect VIS actuator connector on the intake manifold.","action_hi":"इंटेक मैनिफोल्ड पर VIS एक्चुएटर कनेक्टर जाँचें।"},
+    {"code":"P1690","title_en":"Hyundai: Immobilizer Smartra Communication Error","title_hi":"हुंडई: इम्मोबिलाइज़र स्मार्ट्रा संपर्क त्रुटि","severity":"HIGH","action_en":"Cycle ignition OFF/ON with spare key; check battery voltage.","action_hi":"दूसरी चाबी से इग्निशन ऑन/ऑफ करें और बैटरी वोल्टेज जाँचें।"}
+  ],
+  "Tata": [
+    {"code":"P1261","title_en":"Tata: Cylinder 1 Injector High-to-Low Side Short","title_hi":"टाटा: सिलेंडर 1 इंजेक्टर सर्किट शॉर्ट","severity":"HIGH","action_en":"Do not rev engine; inspect injector harness and call service center.","action_hi":"इंजन को रेस न दें; इंजेक्टर वायरिंग की जाँच कराएँ।"},
+    {"code":"P1602","title_en":"Tata: Immobilizer / ECM Coding Error","title_hi":"टाटा: इम्मोबिलाइज़र / ECM कोडिंग त्रुटि","severity":"HIGH","action_en":"Check battery terminals and voltage; seek authorized Tata scan.","action_hi":"बैटरी टर्मिनल व वोल्टेज जाँचें; अधिकृत सर्विस स्कैन कराएँ।"}
+  ],
+  "Mahindra": [
+    {"code":"P1170","title_en":"Mahindra: Rail Pressure / Fuel Metering Control","title_hi":"महिंद्रा: फ्यूल रेल प्रेशर कंट्रोल त्रुटि","severity":"HIGH","action_en":"Check fuel filter water separator and fuel level.","action_hi":"फ्यूल फिल्टर और ईंधन स्तर की जाँच करें।"},
+    {"code":"P1830","title_en":"Mahindra: Transfer Case / 4WD Actuator Fault","title_hi":"महिंद्रा: 4WD / ट्रांसफर केस एक्चुएटर त्रुटि","severity":"MEDIUM","action_en":"Keep in 2WD mode and inspect transfer case wiring.","action_hi":"2WD मोड में रखें और वायरिंग की जाँच कराएँ।"}
+  ],
+  "Honda": [
+    {"code":"P1259","title_en":"Honda: VTEC System Malfunction","title_hi":"होंडा: VTEC सिस्टम में खराबी","severity":"MEDIUM","action_en":"Check engine oil level immediately; low oil triggers VTEC faults.","action_hi":"तुरंत इंजन ऑयल स्तर जाँचें; कम ऑयल से VTEC त्रुटि आती है।"},
+    {"code":"P1457","title_en":"Honda: EVAP Canister Purge Leak","title_hi":"होंडा: EVAP कैनिस्टर पर्ज लीक","severity":"LOW","action_en":"Tighten fuel cap and inspect EVAP canister hoses.","action_hi":"फ्यूल कैप कसें और EVAP पाइप जाँचें।"}
+  ],
+  "Toyota": [
+    {"code":"P1349","title_en":"Toyota: VVT-i System Malfunction (Bank 1)","title_hi":"टोयोटा: VVT-i सिस्टम त्रुटि (बैंक 1)","severity":"MEDIUM","action_en":"Check engine oil level/condition and clean VVT oil control valve.","action_hi":"इंजन ऑयल जाँचें और VVT कंट्रोल वॉल्व साफ कराएँ।"},
+    {"code":"P2716","title_en":"Toyota: Pressure Control Solenoid D Electrical","title_hi":"टोयोटा: ट्रांसमिशन प्रेशर सोलेनॉइड D त्रुटि","severity":"HIGH","action_en":"Avoid hard acceleration; inspect transmission fluid and wiring.","action_hi":"तेज़ एक्सीलरेशन से बचें; ट्रांसमिशन ऑयल व वायरिंग जाँचें।"}
+  ],
+  "VW/Skoda": [
+    {"code":"P1296","title_en":"VW/Skoda: Cooling System Malfunction","title_hi":"VW/स्कोडा: कूलिंग सिस्टम में खराबी","severity":"MEDIUM","action_en":"Check coolant level and G62 coolant temp sensor / thermostat.","action_hi":"कूलेंट स्तर, सेंसर और थर्मोस्टैट की जाँच कराएँ।"},
+    {"code":"P2015","title_en":"VW/Skoda: Intake Manifold Runner Position Sensor","title_hi":"VW/स्कोडा: इंटेक मैनिफोल्ड रनर सेंसर त्रुटि","severity":"MEDIUM","action_en":"Safe to drive gently; inspect intake flap linkage.","action_hi":"धीरे चला सकते हैं; इंटेक फ्लैप लिंकेज जाँच कराएँ।"}
+  ],
+  "Ford": [
+    {"code":"P1000","title_en":"Ford: OBD Readiness Test Incomplete","title_hi":"फोर्ड: OBD रेडीनेस टेस्ट अधूरा है","severity":"LOW","action_en":"Normal after battery disconnect or code clear; drive normally.","action_hi":"बैटरी हटाने या कोड क्लियर के बाद सामान्य है; सामान्य चलाएँ।"},
+    {"code":"P1260","title_en":"Ford: Theft Detected — Vehicle Immobilized","title_hi":"फोर्ड: इम्मोबिलाइज़र सक्रिय — इंजन लॉक","severity":"HIGH","action_en":"Check key transponder and battery voltage before retrying.","action_hi":"चाबी ट्रांसपोंडर और बैटरी वोल्टेज जाँचें।"}
+  ],
+  "BMW": [
+    {"code":"P1553","title_en":"BMW: VANOS Intake Camshaft Position Plausibility","title_hi":"BMW: VANOS इंटेक कैमशाफ्ट पोजीशन त्रुटि","severity":"MEDIUM","action_en":"Check engine oil level and inspect VANOS solenoid.","action_hi":"इंजन ऑयल स्तर जाँचें और VANOS सोलेनॉइड की जाँच कराएँ।"},
+    {"code":"U1101","title_en":"BMW: Lost Communication With Instrument / Body Module","title_hi":"BMW: इंस्ट्रूमेंट / बॉडी मॉड्यूल से संपर्क टूटा","severity":"MEDIUM","action_en":"Check battery state of charge; low 12V causes CAN wake errors.","action_hi":"बैटरी चार्ज जाँचें; कम वोल्टेज से CAN त्रुटि आती है।"}
+  ]
+}

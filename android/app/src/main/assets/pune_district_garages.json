@@ -1,0 +1,19 @@
+[
+  {"id":"osm_junnar_1","name":"Shivneri Auto Garage & Fuel","area":"Junnar","phone":"+919822010101","lat":19.2085,"lng":73.8745,"supportsFuel":true,"isActive":true},
+  {"id":"osm_junnar_2","name":"Junnar Highway Breakdown Care","area":"Junnar","phone":"","lat":19.2012,"lng":73.8810,"supportsFuel":false,"isActive":true},
+  {"id":"osm_narayangaon_1","name":"Narayangaon NH60 Pitstop & Fuel","area":"Narayangaon","phone":"+919822010201","lat":19.1095,"lng":73.9702,"supportsFuel":true,"isActive":true},
+  {"id":"osm_manchar_1","name":"Manchar Car & Battery Rescue","area":"Manchar","phone":"+919822010301","lat":19.0052,"lng":73.9445,"supportsFuel":false,"isActive":true},
+  {"id":"osm_manchar_2","name":"Ambegaon Highway Fuel Station","area":"Manchar","phone":"+919822010302","lat":19.0120,"lng":73.9510,"supportsFuel":true,"isActive":true},
+  {"id":"osm_ambegaon_1","name":"Ghodegaon Motor Works & Fuel","area":"Ambegaon (Ghodegaon)","phone":"+919822010401","lat":19.0480,"lng":73.7650,"supportsFuel":true,"isActive":true},
+  {"id":"osm_khed_1","name":"Rajgurunagar Auto Care & Fuel","area":"Khed (Rajgurunagar)","phone":"+919822010501","lat":18.8555,"lng":73.8842,"supportsFuel":true,"isActive":true},
+  {"id":"osm_chakan_1","name":"Chakan MIDC Auto Assist","area":"Chakan","phone":"+919822010601","lat":18.7606,"lng":73.8636,"supportsFuel":true,"isActive":true},
+  {"id":"osm_bhosari_1","name":"Bhosari Spine Road Garage & Fuel","area":"Bhosari","phone":"+919822010701","lat":18.6410,"lng":73.8485,"supportsFuel":true,"isActive":true},
+  {"id":"osm_moshi_1","name":"Moshi Pradhikaran Auto Rescue","area":"Moshi","phone":"+919822010801","lat":18.6785,"lng":73.8520,"supportsFuel":true,"isActive":true},
+  {"id":"osm_pcmc_1","name":"PCMC Akurdi Battery & Fuel","area":"PCMC","phone":"+919822010901","lat":18.6480,"lng":73.7640,"supportsFuel":true,"isActive":true},
+  {"id":"osm_wakad_1","name":"Wakad Hinjewadi Bridge Auto Care","area":"Wakad","phone":"+919822011001","lat":18.5987,"lng":73.7688,"supportsFuel":true,"isActive":true},
+  {"id":"osm_swargate_1","name":"Swargate Junction Fuel & Jumpstart","area":"Swargate","phone":"+919822011101","lat":18.5018,"lng":73.8636,"supportsFuel":true,"isActive":true},
+  {"id":"osm_baramati_1","name":"Baramati MIDC Garage & Fuel","area":"Baramati","phone":"+919822011201","lat":18.1517,"lng":74.5777,"supportsFuel":true,"isActive":true},
+  {"id":"osm_shirur_1","name":"Shirur Nagar Highway Assist","area":"Shirur","phone":"+919822011301","lat":18.8270,"lng":74.3760,"supportsFuel":true,"isActive":true},
+  {"id":"osm_talegaon_1","name":"Talegaon Expressway Pitstop","area":"Talegaon","phone":"+919822011401","lat":18.7350,"lng":73.6750,"supportsFuel":true,"isActive":true},
+  {"id":"osm_lonavala_1","name":"Lonavala Ghat Emergency Garage","area":"Lonavala","phone":"+919822011501","lat":18.7557,"lng":73.4091,"supportsFuel":true,"isActive":true}
+]

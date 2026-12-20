@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColdStart AI — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oled-black': '#000000',
+        'ice-blue': '#0A84FF',
+        'on-ice-blue': '#001429',
+        'warm-amber': '#FF9F0A',
+        'on-warm-amber': '#1F1200',
+        'sos-red': '#FF453A',
+        'on-sos-red': '#290000',
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#000000',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#121214',
+        'surface-container': '#1C1C1E',
+        'surface-container-high': '#2C2C2E',
+        'surface-container-highest': '#3A3A3C',
+        'on-surface-variant': '#8E8E93',
+        'primary': '#0A84FF',
+        'on-primary': '#001429',
+        'primary-container': '#0A84FF',
+        'on-primary-container': '#001429',
+        'secondary': '#FF9F0A',
+        'on-secondary': '#1F1200',
+        'secondary-container': '#FF9F0A',
+        'on-secondary-container': '#1F1200',
+        'success': '#30D158',
+        'on-success': '#002109',
+        'error': '#FF453A',
+        'on-error': '#290000',
+        'error-container': '#FF453A',
+        'on-error-container': '#290000',
+        'outline': '#8E8E93',
+        'outline-variant': '#2C2C2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-icy-cyan/15 text-icy-cyan border border-icy-cyan/30">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ac_unit</span>
+          </span>
+          <div class="flex items-center gap-gutter-sm">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ColdStart AI</h1>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="OBD2 connected" class="inline-block w-2 h-2 rounded-full bg-icy-cyan"></span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-icy-cyan border border-outline-variant/50 font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">foggy</span>
+          <span data-design-text-token="label-sm">4°C · Foggy</span>
+        </span>
+      </div>
+
+      <!-- Mode Toggle Pill Switch -->
+      <div class="p-1 rounded-full bg-surface-container border border-outline-variant/40 grid grid-cols-2 gap-1" role="tablist" aria-label="Telemetry source">
+        <button id="mode-live" type="button" role="tab" aria-selected="true" onclick="setMode(&#39;live&#39;)" class="rounded-full py-2 px-3 bg-icy-cyan text-on-icy-cyan font-label text-label-lg transition-colors duration-state-change ease-state-change flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">sensors</span>
+          <span data-design-text-token="label-lg">Live OBD2</span>
+        </button>
+        <button id="mode-sim" type="button" role="tab" aria-selected="false" onclick="setMode(&#39;sim&#39;)" class="rounded-full py-2 px-3 bg-transparent text-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">severe_cold</span>
+          <span data-design-text-token="label-lg">Cold Simulator</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Circular Cold-Start Risk Gauge Card -->
+      <section class="rounded-xl bg-surface-container border border-outline-variant/40 p-5 flex flex-col items-center gap-gutter-sm">
+        <div class="w-full flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Diagnostic Risk Index</span>
+          <!-- COMPONENT: badge-warning -->
+          <span id="risk-pill" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warm-amber text-on-warm-amber font-label text-label-sm">
+            <span data-design-text-token="label-sm">HIGH</span>
+          </span>
+        </div>
+
+        <!-- SVG Circular Gauge -->
+        <div class="relative w-52 h-44 flex items-center justify-center">
+          <svg viewBox="0 0 220 190" class="w-full h-full" aria-label="Cold-Start Risk 78%">
+            <!-- Background Track Arc (240 deg sweep from 150 to 390) -->
+            <path d="M 42 148 A 82 82 0 1 1 178 148" fill="none" stroke="#2F3445" stroke-width="14" stroke-linecap="round"></path>
+            <!-- Active Risk Arc (78% of 240 deg) -->
+            <path id="gauge-arc" d="M 42 148 A 82 82 0 1 1 178 148" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round" stroke-dasharray="344" stroke-dashoffset="76" style="transform-box: fill-box; transform-origin: center;"></path>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center pt-2 text-center">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cold-Start Risk</span>
+            <p id="gauge-percent" class="font-display text-display-lg-mobile text-warm-amber tabular-nums mt-0.5" data-design-text-token="display-lg-mobile">78%</p>
+            <span id="gauge-level" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HIGH (78%)</span>
+          </div>
+        </div>
+
+        <p id="gauge-summary" class="font-body text-body-sm text-on-surface-variant text-center text-pretty" data-design-text-token="body-sm">
+          Weak resting battery voltage combined with 4°C cold soak increases cranking load.
+        </p>
+      </section>
+
+      <!-- 2x2 Live OBD2 Telemetry Grid -->
+      <section aria-label="Live OBD2 Telemetry" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <!-- Card 1: Battery Voltage -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span class="material-symbols-outlined text-title-md text-warm-amber" aria-hidden="true">battery_alert</span>
+            <span id="bat-status" class="font-label text-label-sm text-warm-amber" data-design-text-token="label-sm">Low</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Battery Voltage</h2>
+            <p id="bat-value" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">11.3V · Low</p>
+          </div>
+        </article>
+
+        <!-- Card 2: Coolant Temp -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span class="material-symbols-outlined text-title-md text-icy-cyan" aria-hidden="true">thermostat</span>
+            <span class="font-label text-label-sm text-icy-cyan" data-design-text-token="label-sm">Cold Soak</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Coolant Temp</h2>
+            <p id="coolant-value" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">4°C</p>
+          </div>
+        </article>
+
+        <!-- Card 3: Ambient Temp -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span class="material-symbols-outlined text-title-md text-icy-cyan" aria-hidden="true">weather_snowy</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Outside</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ambient Temp</h2>
+            <p id="ambient-value" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3°C</p>
+          </div>
+        </article>
+
+        <!-- Card 4: Crank Health -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex flex-col justify-between gap-gutter-sm h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span class="material-symbols-outlined text-title-md text-warm-amber" aria-hidden="true">bolt</span>
+            <span class="font-label text-label-sm text-warm-amber" data-design-text-token="label-sm">Alert</span>
+          </header>
+          <div class="flex flex-col gap-0.5">
+            <h2 class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crank Health</h2>
+            <p id="crank-value" class="font-mono text-mono-md text-warm-amber tabular-nums" data-design-text-token="mono-md">Weak</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Primary CTA -->
+      <section class="pt-gutter-xs">
+        <!-- COMPONENT: button-with-icon -->
+        <a href="../ai-mechanic-decoder/AIMechanicDecoder.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2.5 rounded-full bg-icy-cyan text-on-icy-cyan px-6 py-4 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-icy-cyan active:scale-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Run AI Cold-Start Check</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-low border-t border-outline-variant/40">
+      <div class="max-w-md mx-auto grid grid-cols-3 px-2 py-2">
+        <a href="../home-dashboard/HomeDashboard.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md bg-icy-cyan/15 text-icy-cyan">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">speed</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../ai-mechanic-decoder/AIMechanicDecoder.html" class="relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <div class="relative inline-flex">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">troubleshoot</span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-label="2 fault codes" class="absolute -top-1.5 -right-3 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-warm-amber text-on-warm-amber font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </div>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Mechanic</span>
+        </a>
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Logs</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const liveBtn = document.getElementById('mode-live');
+      const simBtn = document.getElementById('mode-sim');
+      const arc = document.getElementById('gauge-arc');
+      const pct = document.getElementById('gauge-percent');
+      const level = document.getElementById('gauge-level');
+      const summary = document.getElementById('gauge-summary');
+      const batVal = document.getElementById('bat-value');
+      const coolantVal = document.getElementById('coolant-value');
+      const ambientVal = document.getElementById('ambient-value');
+      const crankVal = document.getElementById('crank-value');
+
+      if (mode === 'sim') {
+        simBtn.className = 'rounded-full py-2 px-3 bg-icy-cyan text-on-icy-cyan font-label text-label-lg transition-colors duration-state-change ease-state-change flex items-center justify-center gap-1.5';
+        liveBtn.className = 'rounded-full py-2 px-3 bg-transparent text-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface flex items-center justify-center gap-1.5';
+        simBtn.setAttribute('aria-selected', 'true');
+        liveBtn.setAttribute('aria-selected', 'false');
+        arc.setAttribute('stroke-dashoffset', '34');
+        pct.textContent = '90%';
+        level.textContent = 'CRITICAL (90%)';
+        summary.textContent = 'Simulated -6°C freeze drops cranking amps below threshold. Pre-warming advised.';
+        batVal.textContent = '10.9V · Low';
+        coolantVal.textContent = '-5°C';
+        ambientVal.textContent = '-6°C';
+        crankVal.textContent = 'Critical';
+      } else {
+        liveBtn.className = 'rounded-full py-2 px-3 bg-icy-cyan text-on-icy-cyan font-label text-label-lg transition-colors duration-state-change ease-state-change flex items-center justify-center gap-1.5';
+        simBtn.className = 'rounded-full py-2 px-3 bg-transparent text-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-on-surface flex items-center justify-center gap-1.5';
+        liveBtn.setAttribute('aria-selected', 'true');
+        simBtn.setAttribute('aria-selected', 'false');
+        arc.setAttribute('stroke-dashoffset', '76');
+        pct.textContent = '78%';
+        level.textContent = 'HIGH (78%)';
+        summary.textContent = 'Weak resting battery voltage combined with 4°C cold soak increases cranking load.';
+        batVal.textContent = '11.3V · Low';
+        coolantVal.textContent = '4°C';
+        ambientVal.textContent = '3°C';
+        crankVal.textContent = 'Weak';
+      }
+    }
+  </script>
+
+
+</body></html>

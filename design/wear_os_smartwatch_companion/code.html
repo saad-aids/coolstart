@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColdStart — Wear OS Smartwatch Companion</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oled-black': '#000000',
+        'ice-blue': '#0A84FF',
+        'on-ice-blue': '#001429',
+        'warm-amber': '#FF9F0A',
+        'on-warm-amber': '#1F1200',
+        'sos-red': '#FF453A',
+        'on-sos-red': '#290000',
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#000000',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#121214',
+        'surface-container': '#1C1C1E',
+        'surface-container-high': '#2C2C2E',
+        'surface-container-highest': '#3A3A3C',
+        'on-surface-variant': '#8E8E93',
+        'primary': '#0A84FF',
+        'on-primary': '#001429',
+        'primary-container': '#0A84FF',
+        'on-primary-container': '#001429',
+        'secondary': '#FF9F0A',
+        'on-secondary': '#1F1200',
+        'secondary-container': '#FF9F0A',
+        'on-secondary-container': '#1F1200',
+        'success': '#30D158',
+        'on-success': '#002109',
+        'error': '#FF453A',
+        'on-error': '#290000',
+        'error-container': '#FF453A',
+        'on-error-container': '#290000',
+        'outline': '#8E8E93',
+        'outline-variant': '#2C2C2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..400,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+    .neu-inset { box-shadow: inset 3px 3px 6px #C4CCD8, inset -3px -3px 6px #FFFFFF; }
+    .neu-sos { box-shadow: -5px -5px 12px #FFFFFF, 5px 7px 14px rgba(255, 59, 48, 0.45); }
+  </style>
+</head>
+<body class="bg-transparent text-on-surface font-body antialiased m-0 p-0 flex items-center justify-center">
+  <!-- 360x360px Matte Slate Circular Wear OS Dial -->
+  <main class="w-full min-h-[884px] rounded-full bg-surface border-4 border-surface-container-lowest p-6 flex flex-col items-center justify-between text-center overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Watch Top Status -->
+    <header class="flex flex-col items-center gap-1 pt-2">
+      <div class="flex items-center gap-1.5">
+        <span class="material-symbols-outlined text-title-md text-warm-amber-text" aria-hidden="true">ac_unit</span>
+        <span class="font-mono text-mono-sm text-ice-blue-text tabular-nums" data-design-text-token="mono-sm">11.3V · P0562</span>
+      </div>
+      <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">4°C · Engine Won&#39;t Start?</h1>
+    </header>
+
+    <!-- Chunky Raised Red Neumorphic 1-TAP SOS Center Button -->
+    <button id="watch-sos-btn" type="button" onclick="triggerWatchSOS()" class="w-full max-w-xs rounded-full bg-sos-red text-on-sos-red neu-sos px-5 py-3.5 flex items-center justify-center gap-2 transition-transform duration-state-change active:scale-95">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">sos</span>
+      <span id="watch-sos-label" class="font-label text-label-lg uppercase" data-design-text-token="label-lg">1-TAP SOS</span>
+    </button>
+
+    <!-- 3 Soft Pressed Pre-Warm Pills Along Bottom -->
+    <section aria-label="Pre-Warm Checklist" class="w-full flex flex-col gap-1.5 pb-2 px-10">
+      <div class="flex items-center gap-2 text-left bg-surface neu-inset rounded-full px-3 py-1">
+        <span class="font-mono text-mono-sm text-ice-blue-text" data-design-text-token="mono-sm">1</span>
+        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Lights &amp; AC off</span>
+      </div>
+      <div class="flex items-center gap-2 text-left bg-surface neu-inset rounded-full px-3 py-1">
+        <span class="font-mono text-mono-sm text-ice-blue-text" data-design-text-token="mono-sm">2</span>
+        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Prime key ON 5 sec</span>
+      </div>
+      <div class="flex items-center gap-2 text-left bg-surface neu-inset rounded-full px-3 py-1">
+        <span class="font-mono text-mono-sm text-ice-blue-text" data-design-text-token="mono-sm">3</span>
+        <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Crank max 3 sec</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function triggerWatchSOS() {
+      const btn = document.getElementById('watch-sos-btn');
+      const label = document.getElementById('watch-sos-label');
+      btn.className = 'w-full max-w-xs rounded-full bg-success text-on-success neu-sos px-5 py-3.5 flex items-center justify-center gap-2 transition-colors duration-state-change';
+      label.textContent = 'DISPATCHED · 0.8 KM';
+    }
+  </script>
+
+
+</body></html>

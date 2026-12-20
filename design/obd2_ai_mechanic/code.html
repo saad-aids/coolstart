@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColdStart — OBD2 &amp; AI Mechanic</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oled-black': '#000000',
+        'ice-blue': '#0A84FF',
+        'on-ice-blue': '#001429',
+        'warm-amber': '#FF9F0A',
+        'on-warm-amber': '#1F1200',
+        'sos-red': '#FF453A',
+        'on-sos-red': '#290000',
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#000000',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#121214',
+        'surface-container': '#1C1C1E',
+        'surface-container-high': '#2C2C2E',
+        'surface-container-highest': '#3A3A3C',
+        'on-surface-variant': '#8E8E93',
+        'primary': '#0A84FF',
+        'on-primary': '#001429',
+        'primary-container': '#0A84FF',
+        'on-primary-container': '#001429',
+        'secondary': '#FF9F0A',
+        'on-secondary': '#1F1200',
+        'secondary-container': '#FF9F0A',
+        'on-secondary-container': '#1F1200',
+        'success': '#30D158',
+        'on-success': '#002109',
+        'error': '#FF453A',
+        'on-error': '#290000',
+        'error-container': '#FF453A',
+        'on-error-container': '#290000',
+        'outline': '#8E8E93',
+        'outline-variant': '#2C2C2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@200..400,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; font-variation-settings: 'wght' 300; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Search / Status Header -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex flex-col gap-gutter-sm bg-surface/80 backdrop-blur-xl z-20">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm px-3.5 py-2 rounded-full bg-surface-container/90 border border-outline-variant flex-1 min-w-0">
+          <span class="material-symbols-outlined text-title-md text-ice-blue shrink-0" aria-hidden="true">location_on</span>
+          <span class="font-title text-body-md text-on-surface truncate" data-design-text-token="body-md">New Delhi · 4°C</span>
+        </div>
+
+        <button id="lang-toggle" type="button" onclick="toggleLang()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container/90 border border-outline-variant font-label text-label-sm text-on-surface shrink-0 transition-colors duration-state-change" aria-label="Switch language between English and Hindi">
+          <span id="lang-en" class="text-ice-blue" data-design-text-token="label-sm">EN</span>
+          <span class="text-outline" data-design-text-token="label-sm">|</span>
+          <span id="lang-hi" class="text-on-surface-variant" data-design-text-token="label-sm">हिं</span>
+        </button>
+      </div>
+
+      <div class="p-1 rounded-full bg-surface-container border border-outline-variant grid grid-cols-2 gap-1" role="tablist" aria-label="Telemetry mode">
+        <button id="mode-live" type="button" role="tab" aria-selected="true" onclick="setSimMode(&#39;live&#39;)" class="rounded-full py-1.5 px-3 bg-ice-blue text-on-ice-blue font-label text-label-sm transition-colors duration-state-change flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">sensors</span>
+          <span data-design-text-token="label-sm">Live OBD2</span>
+        </button>
+        <a id="mode-sim" href="../cold-simulator-scan/ColdSimulatorScan.html" role="tab" aria-selected="false" class="rounded-full py-1.5 px-3 bg-transparent text-on-surface-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface flex items-center justify-center gap-1.5">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">severe_cold</span>
+          <span data-design-text-token="label-sm">Cold Simulator</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin pt-gutter-sm flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Risk Score 78/100 & Score Breakdown Bar Card -->
+      <section aria-label="Cold-Start Risk Score">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <!-- Circular Risk Gauge -->
+            <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#2C2C2E" stroke-width="8"></circle>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#FF9F0A" stroke-width="8" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="58"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">78/100</span>
+                <span class="font-label text-label-sm text-warm-amber uppercase" data-design-text-token="label-sm">HIGH</span>
+              </div>
+            </div>
+
+            <!-- Live OBD2 Telemetry Readouts -->
+            <div class="flex-1 flex flex-col gap-gutter-sm min-w-0">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Battery</span>
+                <span class="font-mono text-mono-md text-warm-amber tabular-nums" data-design-text-token="mono-md">11.3V · Weak</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Coolant</span>
+                <span class="font-mono text-mono-md text-ice-blue tabular-nums" data-design-text-token="mono-md">4°C</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Fault DTC</span>
+                <span class="font-mono text-mono-md text-sos-red tabular-nums" data-design-text-token="mono-md">P0562</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Score Breakdown Bar -->
+          <div class="flex flex-col gap-gutter-sm pt-2 border-t border-outline-variant">
+            <div class="flex items-center justify-between">
+              <span id="breakdown-title" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Score Breakdown</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">55 + 15 + 8 = 78/100</span>
+            </div>
+
+            <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden flex gap-0.5" role="img" aria-label="Score breakdown: 11.3V +55, 4°C +15, P0562 +8">
+              <div class="h-full bg-warm-amber" style="width: 70.5%"></div>
+              <div class="h-full bg-ice-blue" style="width: 19.2%"></div>
+              <div class="h-full bg-sos-red" style="width: 10.3%"></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <div class="px-2 py-1.5 rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-warm-amber shrink-0"></span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">11.3V: +55</span>
+              </div>
+              <div class="px-2 py-1.5 rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-ice-blue shrink-0"></span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">4°C: +15</span>
+              </div>
+              <div class="px-2 py-1.5 rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sos-red shrink-0"></span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">P0562: +8</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- AWS Bedrock AI Diagnosis Card with Nova vs Fallback Source Badge -->
+      <section aria-label="AI Mechanic Diagnosis">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-container/90 backdrop-blur-xl border border-outline-variant p-5 flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-ice-blue shrink-0" aria-hidden="true">auto_awesome</span>
+              <h1 id="ai-card-title" class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">AI Mechanic Diagnosis</h1>
+            </div>
+
+            <!-- Nova vs Fallback Source Badge Switcher -->
+            <div class="inline-flex items-center p-0.5 rounded-full bg-surface-container-high border border-outline-variant shrink-0" role="group" aria-label="Diagnosis source">
+              <button id="src-nova" type="button" onclick="setSource(&#39;nova&#39;)" class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Nova</button>
+              <button id="src-fallback" type="button" onclick="setSource(&#39;fallback&#39;)" class="px-2.5 py-0.5 rounded-full bg-transparent text-on-surface font-mono text-mono-sm transition-colors duration-state-change" data-design-text-token="mono-sm">Fallback</button>
+            </div>
+          </header>
+
+          <p id="ai-diagnosis-text" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            11.3V resting voltage at 4°C reduces cranking amps by ~35% and triggers P0562. Follow the 3-step cold-start sequence before calling a jump-start.
+          </p>
+
+          <!-- 3-Step Checklist -->
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex items-start gap-gutter-md p-3 rounded-sm bg-surface-container-high border border-outline-variant cursor-pointer">
+              <input type="checkbox" checked class="mt-0.5 rounded bg-surface-container border-outline text-ice-blue focus:ring-0">
+              <span id="step-1" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">1. Turn off headlights, blower &amp; cabin heater to isolate starter draw.</span>
+            </label>
+
+            <label class="flex items-start gap-gutter-md p-3 rounded-sm bg-surface-container-high border border-outline-variant cursor-pointer">
+              <input type="checkbox" class="mt-0.5 rounded bg-surface-container border-outline text-ice-blue focus:ring-0">
+              <span id="step-2" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">2. Hold ignition ON for 10s, then crank for max 4s; wait 30s if no start.</span>
+            </label>
+
+            <label class="flex items-start gap-gutter-md p-3 rounded-sm bg-surface-container-high border border-outline-variant cursor-pointer">
+              <input type="checkbox" class="mt-0.5 rounded bg-surface-container border-outline text-ice-blue focus:ring-0">
+              <span id="step-3" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">3. If voltage drops below 10.5V on crank, trigger SOS Auto-Dispatch.</span>
+            </label>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Floating Translucent Frosted-Glass 5-Item Dock -->
+    <nav aria-label="Primary navigation" class="fixed bottom-3 left-4 right-4 z-30 max-w-md mx-auto">
+      <div class="rounded-xl bg-surface-container/85 backdrop-blur-xl border border-outline-variant grid grid-cols-5 items-center px-2 py-1.5 shadow-lg">
+        <a href="../map-mechanic-finder/MapMechanicFinder.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Map</span>
+        </a>
+
+        <a href="../obd2-ai-mechanic/OBD2AIMechanic.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-ice-blue">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">troubleshoot</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">OBD2</span>
+        </a>
+
+        <div class="flex flex-col items-center justify-center -mt-4">
+          <a href="../ai-auto-dispatch/AIAutoDispatch.html" aria-label="SOS AI Auto-Dispatch" class="w-12 h-12 rounded-full bg-sos-red text-on-sos-red border-2 border-on-surface flex items-center justify-center shadow-lg">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">SOS</span>
+          </a>
+        </div>
+
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Logs</span>
+        </a>
+
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_car</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Vehicle</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    let currentLang = 'en';
+    let currentSource = 'nova';
+
+    const copy = {
+      en: {
+        title: 'AI Mechanic Diagnosis',
+        nova: '11.3V resting voltage at 4°C reduces cranking amps by ~35% and triggers P0562. Follow the 3-step cold-start sequence before calling a jump-start.',
+        fallback: 'Offline rule-based fallback: High cold-start risk (78/100) from 11.3V battery and P0562 at 4°C. Minimize electrical load before cranking.',
+        s1: '1. Turn off headlights, blower & cabin heater to isolate starter draw.',
+        s2: '2. Hold ignition ON for 10s, then crank for max 4s; wait 30s if no start.',
+        s3: '3. If voltage drops below 10.5V on crank, trigger SOS Auto-Dispatch.'
+      },
+      hi: {
+        title: 'AI मैकेनिक निदान',
+        nova: '4°C पर 11.3V बैटरी वोल्टेज क्रैंकिंग क्षमता ~35% कम करता है और P0562 कोड देता है। जंप-स्टार्ट बुलाने से पहले ये 3 चरण अपनाएं।',
+        fallback: 'ऑफ़लाइन फ़ॉलबैक नियम: 4°C पर 11.3V और P0562 के कारण उच्च जोखिम (78/100)। स्टार्ट करने से पहले सभी लाइट और हीटर बंद करें।',
+        s1: '1. हेडलाइट, ब्लोअर और केबिन हीटर बंद करें ताकि स्टार्टर को पूरी पावर मिले।',
+        s2: '2. इग्निशन को 10 सेकंड ON रखें, फिर अधिकतम 4 सेकंड क्रैंक करें।',
+        s3: '3. यदि क्रैंक पर वोल्टेज 10.5V से नीचे जाए, तो SOS ऑटो-डिस्पैच भेजें।'
+      }
+    };
+
+    function renderCopy() {
+      const c = copy[currentLang];
+      document.getElementById('ai-card-title').textContent = c.title;
+      document.getElementById('ai-diagnosis-text').textContent = c[currentSource];
+      document.getElementById('step-1').textContent = c.s1;
+      document.getElementById('step-2').textContent = c.s2;
+      document.getElementById('step-3').textContent = c.s3;
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.getElementById('lang-en').className = currentLang === 'en' ? 'text-ice-blue' : 'text-on-surface-variant';
+      document.getElementById('lang-hi').className = currentLang === 'hi' ? 'text-ice-blue' : 'text-on-surface-variant';
+      renderCopy();
+    }
+
+    function setSource(src) {
+      currentSource = src;
+      const novaBtn = document.getElementById('src-nova');
+      const fbBtn = document.getElementById('src-fallback');
+      if (src === 'nova') {
+        novaBtn.className = 'px-2.5 py-0.5 rounded-full bg-success text-on-success font-mono text-mono-sm transition-colors duration-state-change';
+        fbBtn.className = 'px-2.5 py-0.5 rounded-full bg-transparent text-on-surface-variant font-mono text-mono-sm transition-colors duration-state-change';
+      } else {
+        fbBtn.className = 'px-2.5 py-0.5 rounded-full bg-warm-amber text-on-warm-amber font-mono text-mono-sm transition-colors duration-state-change';
+        novaBtn.className = 'px-2.5 py-0.5 rounded-full bg-transparent text-on-surface-variant font-mono text-mono-sm transition-colors duration-state-change';
+      }
+      renderCopy();
+    }
+
+    function setSimMode(mode) {
+      const liveBtn = document.getElementById('mode-live');
+      if (mode === 'live') {
+        liveBtn.className = 'rounded-full py-1.5 px-3 bg-ice-blue text-on-ice-blue font-label text-label-sm transition-colors duration-state-change flex items-center justify-center gap-1.5';
+      }
+    }
+  </script>
+
+
+</body></html>

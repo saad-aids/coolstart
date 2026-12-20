@@ -1,0 +1,22 @@
+# AWS / SAM
+.aws-sam/
+samconfig.toml
+__pycache__/
+*.pyc
+
+# Secrets & local config
+local.properties
+*.keystore
+*.jks
+.env
+
+# Android & Gradle build caches / IDE
+.gradle/
+android/.gradle/
+android/build/
+android/app/build/
+.idea/
+android/.idea/
+*.iml
+*.apk
+overpass_cache.json

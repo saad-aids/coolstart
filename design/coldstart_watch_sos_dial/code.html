@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColdStart Watch — SOS Dial</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #E4E9F0;
+      font-family: 'Inter', sans-serif;
+    }
+    .watch-bezel {
+      width: 392px;
+      height: 392px;
+      border-radius: 9999px;
+      background: linear-gradient(145deg, #2A2A2E 0%, #1C1C1E 50%, #121214 100%);
+      box-shadow:
+        -14px -14px 28px rgba(255, 255, 255, 0.85),
+        16px 18px 34px rgba(163, 174, 190, 0.75),
+        inset 0 1px 2px rgba(255, 255, 255, 0.25);
+      padding: 16px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .watch-crown {
+      position: absolute;
+      right: -10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 44px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #3A3A3E 0%, #1C1C1E 50%, #121214 100%);
+      box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.35);
+    }
+    .watch-dial {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 35%, #191D26 0%, #111318 70%, #0B0D11 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 26px 26px 26px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+    }
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      border-left: 1px solid #32ADE6;
+      border-right: 1px solid #32ADE6;
+      border-bottom: 1px solid #32ADE6;
+    }
+    .neu-sos-btn {
+      width: 136px;
+      height: 136px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #FF6961 0%, #FF453A 55%, #D92B20 100%);
+      box-shadow:
+        -6px -6px 16px rgba(255, 255, 255, 0.14),
+        8px 10px 22px rgba(0, 0, 0, 0.75),
+        0 0 28px rgba(255, 69, 58, 0.45),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.35),
+        inset -3px -4px 8px rgba(120, 10, 5, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 120ms ease-out;
+    }
+    .neu-sos-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body class="min-h-[884px] w-full flex items-center justify-center bg-[#E4E9F0]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Titanium Watch Bezel -->
+  <div class="watch-bezel">
+    <div class="watch-crown" aria-hidden="true"></div>
+
+    <!-- 100% Full Circular OLED Dial (#111318) -->
+    <main class="watch-dial">
+
+      <!-- Outer Edge Ring: 78/100 Cold-Start Risk Amber Progress Arc -->
+      <svg viewBox="0 0 360 360" class="absolute inset-0 w-full h-full pointer-events-none" aria-label="78/100 Cold-Start Risk Ring">
+        <defs>
+          <filter id="amberGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="2.5" result="blur"></feGaussianBlur>
+            <feMerge>
+              <feMergeNode in="blur"></feMergeNode>
+              <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+          </filter>
+        </defs>
+        <circle cx="180" cy="180" r="172" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="5"></circle>
+        <circle cx="180" cy="180" r="172" fill="none" stroke="#FF9F0A" stroke-width="5" stroke-linecap="round" stroke-dasharray="1080" stroke-dashoffset="238" transform="rotate(-90 180 180)" filter="url(#amberGlow)"></circle>
+      </svg>
+
+      <!-- Top Curve: Status Header with 78/100 Risk Score -->
+      <header class="relative z-10 flex flex-col items-center gap-1.5 text-center pt-1">
+        <span class="px-3 py-0.5 rounded-full bg-[#FF9F0A]/15 border border-[#FF9F0A]/60 text-[#FF9F0A] text-[11px] font-semibold tracking-wide tabular-nums" style="font-family: &#39;Source Code Pro&#39;, monospace;">
+          78/100 · 11.3V · P0562
+        </span>
+        <h1 class="text-white text-[17px] font-bold tracking-tight tabular-nums leading-tight">
+          4°C · Won&#39;t Start?
+        </h1>
+      </header>
+
+      <!-- Center Hero Element: Chunky 3D-Raised Neumorphic Crimson Red SOS Button -->
+      <button type="button" onclick="this.querySelector(&#39;#sos-sub&#39;).textContent=&#39;Sending SOS...&#39;" class="relative z-10 neu-sos-btn">
+        <span class="text-white text-[20px] font-extrabold tracking-tight leading-none">1-TAP SOS</span>
+        <span id="sos-sub" class="text-white/90 text-[11px] font-medium mt-1.5 tracking-tight">Send GPS + OBD2</span>
+      </button>
+
+      <!-- Bottom Curve: 3 Glove-Friendly Frosted-Glass Pre-Warm Pills -->
+      <section aria-label="Pre-warm checklist" class="relative z-10 flex items-center justify-center gap-1.5 pb-3">
+        <button type="button" onclick="this.classList.toggle(&#39;opacity-50&#39;)" class="glass-pill rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white whitespace-nowrap">
+          1. Lights 10s
+        </button>
+        <button type="button" onclick="this.classList.toggle(&#39;opacity-50&#39;)" class="glass-pill rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white whitespace-nowrap">
+          2. Clutch
+        </button>
+        <button type="button" onclick="this.classList.toggle(&#39;opacity-50&#39;)" class="glass-pill rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-white whitespace-nowrap">
+          3. Idle 45s
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

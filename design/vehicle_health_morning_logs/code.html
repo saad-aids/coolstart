@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColdStart AI — Vehicle Health &amp; Morning Logs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oled-black': '#000000',
+        'ice-blue': '#0A84FF',
+        'on-ice-blue': '#001429',
+        'warm-amber': '#FF9F0A',
+        'on-warm-amber': '#1F1200',
+        'sos-red': '#FF453A',
+        'on-sos-red': '#290000',
+        'background': '#000000',
+        'on-background': '#FFFFFF',
+        'surface': '#000000',
+        'on-surface': '#FFFFFF',
+        'surface-container-lowest': '#000000',
+        'surface-container-low': '#121214',
+        'surface-container': '#1C1C1E',
+        'surface-container-high': '#2C2C2E',
+        'surface-container-highest': '#3A3A3C',
+        'on-surface-variant': '#8E8E93',
+        'primary': '#0A84FF',
+        'on-primary': '#001429',
+        'primary-container': '#0A84FF',
+        'on-primary-container': '#001429',
+        'secondary': '#FF9F0A',
+        'on-secondary': '#1F1200',
+        'secondary-container': '#FF9F0A',
+        'on-secondary-container': '#1F1200',
+        'success': '#30D158',
+        'on-success': '#002109',
+        'error': '#FF453A',
+        'on-error': '#290000',
+        'error-container': '#FF453A',
+        'on-error-container': '#290000',
+        'outline': '#8E8E93',
+        'outline-variant': '#2C2C2E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '300' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&amp;family=Radio+Canada+Big:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col bg-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-icy-cyan/15 text-icy-cyan border border-icy-cyan/30">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">ac_unit</span>
+          </span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">ColdStart AI</span>
+            <!-- COMPONENT: badge-dot -->
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="OBD2 connected" class="inline-block w-2 h-2 rounded-full bg-icy-cyan"></span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-icy-cyan border border-outline-variant/50 font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">foggy</span>
+          <span data-design-text-token="label-sm">4°C · Foggy</span>
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between pt-1">
+        <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Vehicle Health &amp; Morning Logs</h1>
+        <span class="font-mono text-mono-sm text-icy-cyan" data-design-text-token="mono-sm">7-Day View</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex-1 flex flex-col gap-gutter-lg">
+
+      <!-- Vehicle Profile Card -->
+      <section aria-label="Vehicle Profile">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-icy-cyan/15 text-icy-cyan shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_car</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hyundai i20 · Petrol · 3-Yr Battery</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">OBD2 Paired · 1.2L Kappa · 42,810 km</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7-Day Morning Battery Voltage Trend Line Chart -->
+      <section aria-label="7-Day Morning Battery Voltage Trend">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">7-Day Morning Battery Voltage</h2>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Measured at 07:15 AM pre-crank</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-warm-amber font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">11.3V Today</span>
+          </header>
+
+          <!-- Inline SVG Line Chart -->
+          <div class="w-full">
+            <svg viewBox="0 0 320 140" class="w-full h-36" role="img" aria-label="7-day morning battery voltage trend from 12.4V down to 11.3V">
+              <defs>
+                <linearGradient id="voltageFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"></stop>
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.0"></stop>
+                </linearGradient>
+              </defs>
+
+              <!-- Horizontal Grid Lines & Labels -->
+              <line x1="36" y1="20" x2="308" y2="20" stroke="#3E484F" stroke-opacity="0.45" stroke-width="1"></line>
+              <text x="0" y="24" fill="#87929A" font-size="10" font-family="Source Code Pro, monospace">12.6V</text>
+
+              <!-- 12.0V Safe Threshold -->
+              <line x1="36" y1="62" x2="308" y2="62" stroke="#F59E0B" stroke-opacity="0.5" stroke-dasharray="4 4" stroke-width="1"></line>
+              <text x="0" y="66" fill="#F59E0B" font-size="10" font-family="Source Code Pro, monospace">12.0V</text>
+
+              <line x1="36" y1="104" x2="308" y2="104" stroke="#3E484F" stroke-opacity="0.45" stroke-width="1"></line>
+              <text x="0" y="108" fill="#87929A" font-size="10" font-family="Source Code Pro, monospace">11.2V</text>
+
+              <!-- Area Under Line (Dec 10: 12.4V, Dec 11: 12.3V, Dec 12: 12.2V, Dec 13: 12.0V, Dec 14: 12.1V, Dec 15: 11.6V, Dec 16: 11.3V) -->
+              <polygon points="44,34 88,41 132,48 176,62 220,55 264,84 302,98 302,110 44,110" fill="url(#voltageFill)"></polygon>
+
+              <!-- Trend Line -->
+              <polyline fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="44,34 88,41 132,48 176,62 220,55 264,84 302,98"></polyline>
+
+              <!-- Data Points -->
+              <circle cx="44" cy="34" r="3.5" fill="#38BDF8"></circle>
+              <circle cx="88" cy="41" r="3.5" fill="#38BDF8"></circle>
+              <circle cx="132" cy="48" r="3.5" fill="#38BDF8"></circle>
+              <circle cx="176" cy="62" r="3.5" fill="#38BDF8"></circle>
+              <circle cx="220" cy="55" r="3.5" fill="#38BDF8"></circle>
+              <circle cx="264" cy="84" r="3.5" fill="#F59E0B"></circle>
+              <circle cx="302" cy="98" r="5" fill="#F59E0B" stroke="#0B1120" stroke-width="2"></circle>
+
+              <!-- X-Axis Day Labels -->
+              <text x="36" y="130" fill="#BDC8D1" font-size="10" font-family="Radio Canada Big, sans-serif">10</text>
+              <text x="80" y="130" fill="#BDC8D1" font-size="10" font-family="Radio Canada Big, sans-serif">11</text>
+              <text x="124" y="130" fill="#BDC8D1" font-size="10" font-family="Radio Canada Big, sans-serif">12</text>
+              <text x="168" y="130" fill="#BDC8D1" font-size="10" font-family="Radio Canada Big, sans-serif">13</text>
+              <text x="212" y="130" fill="#BDC8D1" font-size="10" font-family="Radio Canada Big, sans-serif">14</text>
+              <text x="256" y="130" fill="#BDC8D1" font-size="10" font-family="Radio Canada Big, sans-serif">15</text>
+              <text x="292" y="130" fill="#F59E0B" font-size="10" font-weight="700" font-family="Radio Canada Big, sans-serif">Today</text>
+            </svg>
+          </div>
+        </article>
+      </section>
+
+      <!-- Recent Cold-Start History Entries -->
+      <section aria-label="Recent Cold-Start History" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Cold-Start History</h2>
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Last 3 Mornings</span>
+        </div>
+
+        <!-- Log Entry 1: Today -->
+        <a href="../ai-mechanic-decoder/AIMechanicDecoder.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dec 16 · 07:15 AM</span>
+              <span class="px-2 py-0.5 rounded-full bg-warm-amber text-on-warm-amber font-label text-label-sm" data-design-text-token="label-sm">HIGH 78%</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4°C · Weak Crank · P0300, P0562</p>
+          </div>
+          <span class="font-mono text-mono-md text-warm-amber tabular-nums shrink-0" data-design-text-token="mono-md">11.3V</span>
+        </a>
+
+        <!-- Log Entry 2: Dec 15 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dec 15 · 07:22 AM</span>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-warm-amber font-label text-label-sm" data-design-text-token="label-sm">MOD 54%</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">5°C · Slow Crank · No Faults</p>
+          </div>
+          <span class="font-mono text-mono-md text-warm-amber tabular-nums shrink-0" data-design-text-token="mono-md">11.6V</span>
+        </article>
+
+        <!-- Log Entry 3: Dec 14 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant/40 p-4 flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Dec 14 · 07:40 AM</span>
+              <span class="px-2 py-0.5 rounded-full bg-icy-cyan/15 text-icy-cyan font-label text-label-sm" data-design-text-token="label-sm">LOW 18%</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">7°C · Healthy Crank · Clean Start</p>
+          </div>
+          <span class="font-mono text-mono-md text-icy-cyan tabular-nums shrink-0" data-design-text-token="mono-md">12.1V</span>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Shared Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-30 bg-surface-container-low border-t border-outline-variant/40">
+      <div class="max-w-md mx-auto grid grid-cols-3 px-2 py-2">
+        <a href="../home-dashboard/HomeDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">speed</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../ai-mechanic-decoder/AIMechanicDecoder.html" class="relative flex flex-col items-center justify-center gap-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <div class="relative inline-flex">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">troubleshoot</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-label="2 fault codes" class="absolute -top-1.5 -right-3 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-warm-amber text-on-warm-amber font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </div>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">AI Mechanic</span>
+        </a>
+        <a href="../vehicle-health-logs/VehicleHealthLogs.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 py-1.5 rounded-md bg-icy-cyan/15 text-icy-cyan">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monitoring</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Logs</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
