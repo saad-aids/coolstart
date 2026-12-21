@@ -5,10 +5,15 @@ CoolStart turns an Android phone + ₹400 ELM327 adapter (or the built-in **Cold
 
 [![Built on AWS](https://img.shields.io/badge/Built%20on-AWS%20(ap--south--1)-FF9900?logo=amazonaws&logoColor=white)](#where-aws-fits)
 [![Download Android APK](https://img.shields.io/badge/Download-Android%20APK-30D158?logo=android&logoColor=white)](#build-locally)
-[![Watch Demo Video](https://img.shields.io/badge/Watch-Demo%20Video-EF4444?logo=youtube&logoColor=white)](#real-moments)
+[![Watch Demo Video](https://img.shields.io/badge/Watch-Demo%20Video%20(1080p)-EF4444?logo=youtube&logoColor=white)](https://youtu.be/yCvok-JLU2s?si=wjAB72XZOUxiSva6)
 [![Kotlin | Compose](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-38BDF8?logo=kotlin&logoColor=white)](#build-locally)
 
-[**Demo Video**](#real-moments) · [**Download APK**](#build-locally) · [**Architecture**](#architecture) · [**Try Live API**](#try-the-live-api) · [**Build Locally**](#build-locally)
+[**Demo Video (1080p)**](https://youtu.be/yCvok-JLU2s?si=wjAB72XZOUxiSva6) · [**Architecture Video**](https://youtu.be/CikPz8Wc_Z0?si=CFHc3vnoOrYgx16O) · [**Download APK**](#build-locally) · [**Architecture**](#architecture) · [**Try Live API**](#try-the-live-api) · [**Build Locally**](#build-locally)
+
+> **Demo Videos:** Updated 1080p HD demo showcasing live OBD-II diagnostics, AI Mechanic voice chat, SNS SOS `/ack` alerts, and 6-layer AWS `ap-south-1` architecture.  
+> - **Latest 1080p HD Demo:** <https://youtu.be/yCvok-JLU2s?si=wjAB72XZOUxiSva6>  
+> - **6-Layer AWS Architecture Walkthrough:** <https://youtu.be/CikPz8Wc_Z0?si=CFHc3vnoOrYgx16O>  
+> - **First Demo Video:** <https://youtu.be/PrcCfVAfmis?si=re1E30iKZKH7oDBm>
 
 ---
 
